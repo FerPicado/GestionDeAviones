@@ -1,0 +1,31 @@
+﻿@model List<GestionDeAviones.Model.Avion>
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+
+<h2>Aviones Inactivos</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Modelo</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var avion in Model)
+        {
+            <tr>
+                <td>@avion.Id</td>
+                <td>@avion.Nombre</td>
+                <td>@avion.Modelo</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index">Volver</a>

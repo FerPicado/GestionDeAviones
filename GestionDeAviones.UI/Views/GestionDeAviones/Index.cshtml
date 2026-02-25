@@ -1,0 +1,69 @@
+﻿@model List<GestionDeAviones.Model.Avion>
+
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<h2>Lista de Aviones</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nuevo Avión</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Modelo</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var avion in Model)
+            {
+                <tr>
+                    <td>@avion.Id</td>
+                    <td>@avion.Nombre</td>
+                    <td>@avion.Modelo</td>
+                    <td>@(avion.Estado == 1 ? "Activo" : "Inactivo")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@avion.Id" class="btn btn-info btn-sm">
+                            Detalle
+                        </a>
+
+                        <a asp-action="Edit" asp-route-id="@avion.Id" class="btn btn-warning btn-sm">
+                            Editar
+                        </a>
+
+                        @if (avion.Estado == 1)
+                        {
+                            <a asp-action="DesActive" asp-route-id="@avion.Id" class="btn btn-danger btn-sm">
+                                Inactivar
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-action="Active" asp-route-id="@avion.Id" class="btn btn-success btn-sm">
+                                Activar
+                            </a>
+                        }
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" class="text-center">
+                    No hay aviones registrados.
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
