@@ -2,11 +2,13 @@ using GestionDeAviones.UI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var apiUrl = builder.Configuration["ApiBaseUrl"];
+
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddHttpClient<ServicioDeAvionesApi>(client =>
 {
-    client.BaseAddress = new Uri("https://localhost:7173/");
+    client.BaseAddress = new Uri(apiUrl);
 });
 
 var app = builder.Build();
@@ -25,5 +27,11 @@ app.UseAuthorization();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+
+app.MapFallback(context =>
+{
+    context.Response.Redirect("/GestionDeAviones");
+    return Task.CompletedTask;
+});
 
 app.Run();
